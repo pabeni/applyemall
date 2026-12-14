@@ -1,0 +1,36 @@
+.box {
+    border: round $primary;
+    border-title-style: bold;
+}
+#review-box { height: 2fr; }
+#queue-row { height: 1fr; }
+#testing-box, #ready-box, #failed-box { width: 1fr; }
+#ready-box { border: round $success; }
+#failed-box { border: round $error; }
+DataTable { height: 1fr; }
+#filter { display: none; dock: bottom; }
+#filter.visible { display: block; }
+#statusbar { height: 1; dock: bottom; color: $text-muted; }
+
+#series-header, #patch-header { height: auto; padding: 0 1; border: round $primary; }
+#left { width: 3fr; }
+#right { width: 2fr; padding: 0 1; }
+#patches-box { height: 1fr; }
+#checks-box { height: 1fr; }
+#right Static { margin-bottom: 1; }
+#actions { height: auto; padding: 0 1; }
+#actions Button { margin: 0 1 0 0; }
+#diff-scroll { height: 1fr; }
+
+ConfirmModal, MessageModal, MailPreviewModal, ApplyModal { align: center middle; }
+.dialog {
+    width: 90%;
+    height: auto;
+    max-height: 90%;
+    border: thick $primary;
+    background: $surface;
+    padding: 1 2;
+}
+.dialog .scroll { height: auto; max-height: 30; }
+.dialog .buttons { height: auto; margin-top: 1; }
+.dialog .buttons Button { margin-right: 2; }

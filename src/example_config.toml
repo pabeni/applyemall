@@ -1,0 +1,67 @@
+# applyemall configuration.  Paths may use "~".
+# The app reads this file and never writes it.
+
+[general]
+# true: patchwork state changes, mails and upstream pushes are only logged.
+dry_run = true
+
+[suie]
+url = "https://netdev.bots.linux.dev/suie.html"
+refresh_minutes = 10
+states = ["new"]           # Suie states shown in the "To review" list
+delegates = ["netdev"]     # [] = any delegate
+show_inactive = false
+
+[patchwork]
+url = "https://patchwork.kernel.org"
+project = "netdevbpf"
+# Either an inline token or a command printing it (e.g. "pass show patchwork").
+token = ""
+token_cmd = ""
+
+[mail]
+from = "Your Name <you@example.org>"
+# Empty: use "git send-email" (and its sendemail.* SMTP config).
+# Otherwise a command reading a full RFC822 message on stdin, e.g. "msmtp -t".
+sendmail_cmd = ""
+add_pw_bot_tag = true      # append "pw-bot: cr" to Changes Requested replies
+cc_always = ["netdev@vger.kernel.org"]
+editor = ""                # empty: $VISUAL, $EDITOR, then vim
+snip_quotes = false        # shorten long quoted runs before your comments
+
+[git]
+b4_am_args = ["-l", "-s"]  # add Link: and your Signed-off-by
+linkmask = "https://patch.msgid.link/%s"
+merge_cover_letter = true  # series with a cover letter -> --no-ff merge commit
+min_age_hours = 24         # warn when queueing younger series
+fetch = true               # fetch upstream before preparing / applying
+
+# One table per tree (the Suie "tree_designation").  "repo" is your local
+# clone of the tree.  "remote" is fetched for the base and pushed to on apply,
+# unless "push" names another remote or URL.
+[trees.net]
+repo = "/path/to/net"
+remote = "origin_gitolite"
+branch = "main"
+
+[trees.net-next]
+repo = "/path/to/net-next"
+remote = "origin_gitolite"
+branch = "main"
+
+[remote_build]
+host = "buildbox"
+user = ""
+# A non-bare git checkout of the same kernel tree on the build host.
+# applyemall pushes test commits to refs/heads/applyemall/* there.
+dir = "/srv/applyemall/linux"
+build_cmd = "make -s -j$(nproc) O=../build allmodconfig && make -s -j$(nproc) O=../build"
+build_each_patch = false
+warn_diff = true           # compare compiler warnings against the base
+warn_fail = true           # new warnings fail the series
+checkpatch = "./scripts/checkpatch.pl --strict --max-line-length=80 -g"
+checkpatch_fail_on = "error"   # "error" or "warning"
+# Path to pw-check (git://git.kernel.org/pub/scm/linux/kernel/git/dborkman/pw.git),
+# which provides verify_signedoff / verify_fixes; empty skips those checks.
+pw_check = ""
+poll_seconds = 15
